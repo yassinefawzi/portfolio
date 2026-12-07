@@ -4,7 +4,7 @@ export const siteConfig = {
   title: "Full-Stack Developer | Building Modern Digital Products",
   description:
     "Full-Stack Developer specializing in React, Next.js, TypeScript, Java and Spring Boot. Building modern web applications and reliable software systems.",
-  url: "https://your-domain.com",
+  url: "https://portfolio-lime-phi-76.vercel.app",
   location: "Morocco",
   availability: {
     status: "available" as "available" | "limited" | "unavailable",
