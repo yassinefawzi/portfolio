@@ -12,7 +12,7 @@ export function Expertise() {
           <SectionHeading
             eyebrow="Capabilities"
             title="Engineering Across the Stack"
-            description="A focused set of tools and practices used to design, build and ship reliable software."
+            description="Languages, frameworks and practices from day-to-day product work — spanning frontend, backend, data and delivery."
           />
         </Reveal>
 

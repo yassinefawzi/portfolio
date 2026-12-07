@@ -40,7 +40,7 @@ export function Hero() {
               Stack focus
             </p>
             <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-              React · Next.js · TypeScript · Java · Spring Boot · PostgreSQL
+              React · Angular · Next.js · TypeScript · Java · Spring Boot · Node.js · PostgreSQL
             </p>
           </div>
           <motion.div

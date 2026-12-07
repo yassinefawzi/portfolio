@@ -1,16 +1,26 @@
 import type { SimpleIcon } from "simple-icons";
 import {
+  siAngular,
+  siC,
   siCss,
   siDocker,
+  siGit,
+  siGo,
   siHtml5,
   siJavascript,
+  siJsonwebtokens,
   siLinux,
+  siMongodb,
+  siMysql,
   siNextdotjs,
   siNginx,
+  siNodedotjs,
   siOpenjdk,
   siPostgresql,
+  siPostman,
   siReact,
   siSpringboot,
+  siSqlite,
   siTypescript,
 } from "simple-icons";
 
@@ -47,31 +57,52 @@ function PathIcon({ d }: { d: string }) {
 const brandIcons: Record<string, SimpleIcon> = {
   React: siReact,
   "Next.js": siNextdotjs,
+  Angular: siAngular,
   TypeScript: siTypescript,
   JavaScript: siJavascript,
   HTML: siHtml5,
+  HTML5: siHtml5,
   CSS: siCss,
+  CSS3: siCss,
   Java: siOpenjdk,
   "Spring Boot": siSpringboot,
+  "Node.js": siNodedotjs,
+  Go: siGo,
+  C: siC,
   PostgreSQL: siPostgresql,
+  MySQL: siMysql,
+  MongoDB: siMongodb,
+  SQLite: siSqlite,
   Docker: siDocker,
   Linux: siLinux,
   Nginx: siNginx,
+  Git: siGit,
+  Postman: siPostman,
+  JWT: siJsonwebtokens,
 };
 
 const fallbackPaths: Record<string, string> = {
   "REST APIs":
     "M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4zm11.5-.5L20 12l-4.5-3.5V10h-3v4h3z",
-  Deployment:
-    "M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.18 6.72 3.73v.04L12 11.68 5.28 7.95v-.04L12 4.18zM4.8 9.52l6 3.33v6.97l-6-3.33V9.52zm8.4 10.3v-6.97l6-3.33v6.97l-6 3.33z",
-  "Server management":
-    "M3 4h18v5H3V4zm0 7h18v5H3v-5zm0 7h18v5H3v-5zm3 1.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zm0-7a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zm0-7a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z",
-  "Requirements analysis":
-    "M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 11h8v1.5H8V11zm0 3.5h8V16H8v-1.5zm0 3.5h5.5V18H8v-1.5z",
-  "System integration":
-    "M3 7h6v2H5v6h4v2H3V7zm12 0h6v10h-6v-2h4V9h-4V7zM9.5 11h5v2h-5v-2z",
-  "Application maintenance":
-    "M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.1 7.1 0 0 0-1.63-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.55-1.63.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.10.0.1.2.59.22l2.39-.96c.5.39 1.04.7 1.63.94l.36 2.54c.10.0.0.5.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.55 1.63-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z",
+  SQL: "M4 5h16v3H4V5zm0 5h16v3H4v-3zm0 5h10v3H4v-3z",
+  "Problem solving":
+    "M12 2a7 7 0 0 1 7 7c0 2.6-1.4 4.8-3.5 6l-.5 3h-6l-.5-3A7 7 0 0 1 5 9a7 7 0 0 1 7-7zm-2 18h4v2h-4v-2z",
+  "Analytical thinking":
+    "M4 19h16v2H4v-2zm2-3 3-7 3 4 3-6 3 9H6z",
+  Teamwork:
+    "M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm8 0a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM4 20v-1a5 5 0 0 1 8-4 5 5 0 0 1 8 4v1H4z",
+  Communication:
+    "M4 4h16v12H7l-3 3V4zm3 4v2h10V8H7zm0 4v2h7v-2H7z",
+  Autonomy:
+    "M12 2 4 6v6c0 5 3.4 9.4 8 10 4.6-.6 8-5 8-10V6l-8-4zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6z",
+  "Time management":
+    "M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm1 5h-2v6l5 3 1-1.7-4-2.3V7z",
+  Adaptability:
+    "M7 7h5l-1.5-1.5L12 4l4 4-4 4-1.5-1.5L12 9H7V7zm10 8h-5l1.5 1.5L12 20l-4-4 4-4 1.5 1.5L12 15h5v2z",
+  "Fast learning":
+    "M5 4h14v2H5V4zm2 4h10v2H7V8zm-2 4h14v2H5v-2zm2 4h10v2H7v-2zm7 3-3 3-3-3h6z",
+  "Attention to detail":
+    "M10 4h4v2h-4V4zm-6 4h16v2H4V8zm2 4h12v2H6v-2zm2 4h8v2H8v-2zm2 4h4v2h-4v-2z",
 };
 
 export function TechIcon({ name }: TechIconProps) {
