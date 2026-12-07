@@ -10,7 +10,7 @@ type CommonProps = {
 };
 
 type ButtonAsButton = CommonProps &
-  Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children"> & {
+  Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, keyof CommonProps> & {
     href?: undefined;
   };
 
@@ -32,7 +32,7 @@ const variants: Record<ButtonVariant, string> = {
 export function Button(props: ButtonProps) {
   const classes = cn(variants[props.variant ?? "primary"], props.className);
 
-  if (props.href) {
+  if (typeof props.href === "string") {
     const { href, target, rel, onClick, children } = props;
     return (
       <Link href={href} className={classes} target={target} rel={rel} onClick={onClick}>
@@ -41,21 +41,16 @@ export function Button(props: ButtonProps) {
     );
   }
 
-  const { children, type = "button", disabled, onClick, form, name, value, id, "aria-label": ariaLabel } =
-    props;
+  const {
+    children,
+    className: _className,
+    variant: _variant,
+    type = "button",
+    ...rest
+  } = props;
 
   return (
-    <button
-      id={id}
-      type={type}
-      className={classes}
-      disabled={disabled}
-      onClick={onClick}
-      form={form}
-      name={name}
-      value={value}
-      aria-label={ariaLabel}
-    >
+    <button type={type} className={classes} {...rest}>
       {children}
     </button>
   );
