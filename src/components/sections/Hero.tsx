@@ -35,14 +35,6 @@ export function Hero() {
           <div className="absolute right-10 top-16 mono text-[0.65rem] tracking-[0.18em] text-text-secondary">
             SYS / 01
           </div>
-          <div className="absolute bottom-16 left-10 max-w-[12rem]">
-            <p className="mono text-[0.65rem] tracking-[0.16em] text-accent uppercase">
-              Stack focus
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-              React · Angular · Next.js · TypeScript · Java · Spring Boot · Node.js · PostgreSQL
-            </p>
-          </div>
           <motion.div
             className="absolute right-14 bottom-24 h-24 w-24 border border-accent/40"
             animate={
@@ -116,6 +108,12 @@ export function Hero() {
               <p className="eyebrow mb-2">Focus</p>
               <p className="text-sm leading-relaxed text-text-secondary">
                 Modern web applications, backend systems and digital products.
+              </p>
+            </div>
+            <div className="hidden lg:block">
+              <p className="eyebrow mb-2">Stack focus</p>
+              <p className="text-sm leading-relaxed text-text-secondary">
+                React · Angular · Next.js · TypeScript · Java · Spring Boot · Node.js · PostgreSQL
               </p>
             </div>
           </motion.aside>

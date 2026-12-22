@@ -5,6 +5,7 @@ export type ProjectImage = {
   alt: string;
   kind: "cover" | "screen" | "placeholder";
   caption?: string;
+  dimensions?: { width: number; height: number };
 };
 
 export type Project = {
@@ -60,18 +61,21 @@ export const projects: Project[] = [
     images: [
       {
         src: "/images/projects/dentisflow/dashboard-v2.jpg",
+        dimensions: { width: 1800, height: 1125 },
         alt: "DentisFlow Pro clinic dashboard",
         kind: "cover",
         caption: "Clinic dashboard",
       },
       {
         src: "/images/projects/dentisflow/billing-v2.jpg",
+        dimensions: { width: 1800, height: 1125 },
         alt: "DentisFlow Pro billing module",
         kind: "screen",
         caption: "Billing & invoices",
       },
       {
         src: "/images/projects/dentisflow/stock-v2.jpg",
+        dimensions: { width: 1800, height: 1125 },
         alt: "DentisFlow Pro stock management",
         kind: "screen",
         caption: "Stock & inventory",
@@ -118,18 +122,21 @@ export const projects: Project[] = [
     images: [
       {
         src: "/images/projects/dima/website-hero.jpg",
+        dimensions: { width: 1836, height: 960 },
         alt: "DIMA marketing website landing page",
         kind: "cover",
         caption: "Marketing website landing page",
       },
       {
         src: "/images/projects/dima/screen-home.png",
+        dimensions: { width: 407, height: 886 },
         alt: "DIMA home dashboard mobile screen",
         kind: "screen",
         caption: "Home dashboard",
       },
       {
         src: "/images/projects/dima/screen-profile.png",
+        dimensions: { width: 407, height: 886 },
         alt: "DIMA profile mobile screen",
         kind: "screen",
         caption: "Profile",
@@ -171,12 +178,14 @@ export const projects: Project[] = [
     images: [
       {
         src: "/images/projects/01blog/login-cover.jpg",
+        dimensions: { width: 1440, height: 900 },
         alt: "01Blog login and marketing landing screen",
         kind: "cover",
         caption: "Auth landing",
       },
       {
         src: "/images/projects/01blog/feed-interface.jpg",
+        dimensions: { width: 1440, height: 900 },
         alt: "01Blog social feed interface",
         kind: "screen",
         caption: "Social feed",
@@ -211,12 +220,14 @@ export const projects: Project[] = [
     images: [
       {
         src: "/images/projects/localserver/home-v2.jpg",
+        dimensions: { width: 1800, height: 1125 },
         alt: "LocalServer homepage demo",
         kind: "cover",
         caption: "Server demo home",
       },
       {
         src: "/images/projects/localserver/status-v2.jpg",
+        dimensions: { width: 1800, height: 1125 },
         alt: "LocalServer live metrics dashboard",
         kind: "screen",
         caption: "Live /status metrics",

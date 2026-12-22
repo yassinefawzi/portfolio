@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import type { Project } from "@/data/projects";
 import { Button } from "@/components/ui/Button";
 import { ProjectPlaceholder } from "@/components/projects/ProjectPlaceholder";
@@ -24,11 +25,13 @@ function MediaSlot({
   index,
   variant,
   className,
+  sizes,
 }: {
   project: Project;
   index: number;
   variant: "cover" | "phone" | "wide" | "diagram";
   className?: string;
+  sizes?: string;
 }) {
   const image = project.images[index];
 
@@ -59,17 +62,56 @@ function MediaSlot({
             {hostLabel}
           </span>
         </div>
-        <div className="relative aspect-[16/9] bg-bg-main">
+        {image.dimensions ? (
           <Image
             src={image.src}
             alt={image.alt}
-            fill
-            sizes="(max-width: 1024px) 100vw, 60vw"
-            className="object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
-            priority={index === 0}
+            width={image.dimensions.width}
+            height={image.dimensions.height}
+            sizes={sizes ?? "(max-width: 1023px) 100vw, 55vw"}
+            className="block h-auto w-full"
           />
-        </div>
+        ) : (
+          <div className="relative aspect-[16/9] bg-bg-main">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              className="object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
+              priority={index === 0}
+            />
+          </div>
+        )}
       </div>
+    );
+  }
+
+  if (image?.src && image.dimensions) {
+    const isPhone = variant === "phone";
+
+    return (
+      <figure
+        className={cn(
+          "project-frame w-full self-start overflow-hidden transition-transform duration-500 hover:-translate-y-1",
+          isPhone && "max-w-[220px]",
+          className,
+        )}
+      >
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={image.dimensions.width}
+          height={image.dimensions.height}
+          sizes={isPhone ? "(max-width: 520px) 44vw, 220px" : "(max-width: 639px) 100vw, 50vw"}
+          className="block h-auto w-full"
+        />
+        {image.caption ? (
+          <figcaption className="border-t border-border bg-bg-elevated px-3 py-2 text-xs text-text-secondary">
+            {image.caption}
+          </figcaption>
+        ) : null}
+      </figure>
     );
   }
 
@@ -110,10 +152,12 @@ function MediaSlot({
   );
 }
 
-function ProjectMeta({ project }: { project: Project }) {
+function ProjectMeta({ project, gallery, layers }: { project: Project; gallery: ReactNode; layers?: string[] }) {
+  const hasPlannedWork = Boolean(project.planned?.length);
+
   return (
-    <div className="space-y-8">
-      <div className="space-y-4">
+    <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-12">
+      <div className="space-y-4 lg:col-span-2">
         <div className="flex flex-wrap items-center gap-3">
           <StatusBadge status={project.status} />
           <span className="text-sm text-text-secondary">{project.role}</span>
@@ -121,12 +165,14 @@ function ProjectMeta({ project }: { project: Project }) {
         <h3 className="display text-[clamp(1.8rem,3.4vw,2.8rem)]">
           {project.name}
         </h3>
-        <p className="max-w-xl text-[1.02rem] leading-relaxed text-text-secondary">
+        <p className="max-w-3xl text-[1.02rem] leading-relaxed text-text-secondary">
           {project.description}
         </p>
       </div>
 
-      <div>
+      <div className="min-w-0 lg:col-span-2">{gallery}</div>
+
+      <div className="lg:col-span-2">
         <p className="eyebrow mb-3">Technology</p>
         <div className="flex flex-wrap gap-2">
           {project.technologies.map((tech) => (
@@ -155,7 +201,7 @@ function ProjectMeta({ project }: { project: Project }) {
         </ul>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className={cn("grid gap-6", hasPlannedWork && "sm:grid-cols-2")}>
         <div>
           <p className="eyebrow mb-3">Implemented</p>
           <ul className="space-y-2">
@@ -180,7 +226,20 @@ function ProjectMeta({ project }: { project: Project }) {
         ) : null}
       </div>
 
-      <div className="flex flex-wrap gap-3 pt-2">
+      {layers?.length ? (
+        <div className="lg:col-span-2">
+          <p className="eyebrow mb-3">System layers</p>
+          <ul className="flex flex-wrap gap-2">
+            {layers.map((layer) => (
+              <li key={layer} className="mono border border-border bg-bg-elevated px-3 py-2 text-xs text-text-secondary">
+                {layer}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      <div className="flex flex-wrap gap-3 pt-2 lg:col-span-2">
         {project.liveUrl ? (
           <Button href={project.liveUrl} target="_blank" rel="noopener noreferrer">
             View live
@@ -205,112 +264,55 @@ function ProjectMeta({ project }: { project: Project }) {
   );
 }
 
-export function ProjectShowcase({
-  project,
-  index,
-}: {
-  project: Project;
-  index: number;
-}) {
-  if (project.layout === "featured") {
-    const secondaryVariant = project.id === "dentisflow" ? "wide" : "phone";
-
-    return (
-      <Reveal>
-        <article className="border border-border bg-bg-secondary/60">
-          <div className="grid gap-0 lg:grid-cols-[1.15fr_0.85fr]">
-            <div className="border-b border-border p-4 sm:p-6 lg:border-r lg:border-b-0">
-              <MediaSlot project={project} index={0} variant="cover" />
-              <div
-                className={cn(
-                  "mt-4 grid gap-4",
-                  secondaryVariant === "phone" ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2",
-                )}
-              >
-                <MediaSlot
-                  project={project}
-                  index={1}
-                  variant={secondaryVariant}
-                  className={secondaryVariant === "phone" ? "mx-auto" : undefined}
-                />
-                <MediaSlot
-                  project={project}
-                  index={2}
-                  variant={secondaryVariant}
-                  className={secondaryVariant === "phone" ? "mx-auto" : undefined}
-                />
-              </div>
-            </div>
-            <div className="p-6 sm:p-8 lg:p-10">
-              <p className="mono mb-6 text-xs tracking-[0.18em] text-text-secondary">
-                0{index + 1}
-              </p>
-              <ProjectMeta project={project} />
-            </div>
+function ProjectGallery({ project }: { project: Project }) {
+  return (
+    <div className="space-y-4 border border-accent/25 bg-linear-to-br from-accent/15 via-accent/5 to-bg-main p-3 sm:p-5 lg:p-6">
+      <p className="eyebrow flex items-center gap-3 text-accent">
+        <span className="h-px w-5 bg-accent/70" aria-hidden="true" />
+        Project gallery
+      </p>
+      {project.id === "dentisflow" ? (
+        <div className="space-y-4">
+          <MediaSlot
+            project={project}
+            index={0}
+            variant="cover"
+            sizes="(max-width: 1280px) 100vw, 1200px"
+          />
+          <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+            <MediaSlot project={project} index={1} variant="wide" />
+            <MediaSlot project={project} index={2} variant="wide" />
           </div>
-        </article>
-      </Reveal>
-    );
-  }
-
-  if (project.layout === "technical") {
-    const layers =
-      project.id === "java-localserver"
-        ? ["NIO", "HTTP", "Router", "CGI"]
-        : ["REST", "Auth", "DB", "Deploy"];
-
-    return (
-      <Reveal delay={0.05}>
-        <article className="grid gap-8 border border-border bg-bg-secondary/40 p-6 sm:p-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:p-10">
-          <div>
-            <p className="mono mb-6 text-xs tracking-[0.18em] text-text-secondary">
-              0{index + 1}
-            </p>
-            <ProjectMeta project={project} />
+        </div>
+      ) : project.id === "dima" ? (
+        <div className="grid items-center gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+          <MediaSlot project={project} index={0} variant="cover" sizes="(max-width: 1023px) 100vw, 60vw" />
+          <div className="mx-auto grid w-full max-w-[456px] grid-cols-2 items-start gap-3 sm:gap-4">
+            <MediaSlot project={project} index={1} variant="phone" className="mx-auto" />
+            <MediaSlot project={project} index={2} variant="phone" className="mx-auto" />
           </div>
-          <div className="flex flex-col justify-center gap-4">
-            <MediaSlot
-              project={project}
-              index={0}
-              variant={project.images[0]?.src ? "cover" : "diagram"}
-            />
-            {project.images[1]?.src ? (
-              <MediaSlot project={project} index={1} variant="wide" />
-            ) : null}
-            <div className="grid grid-cols-2 gap-3">
-              {layers.map((label) => (
-                <div
-                  key={label}
-                  className="border border-border bg-bg-elevated px-4 py-5"
-                >
-                  <p className="mono text-[0.65rem] tracking-[0.16em] text-accent uppercase">
-                    Layer
-                  </p>
-                  <p className="mt-2 text-sm text-text-primary">{label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </article>
-      </Reveal>
-    );
-  }
+        </div>
+      ) : (
+        <div className={cn("grid items-start gap-4", project.images.length > 1 && "sm:grid-cols-2")}>
+          {project.images.map((image, index) => (
+            <MediaSlot key={image.alt} project={project} index={index} variant="wide" />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function ProjectShowcase({ project, index }: { project: Project; index: number }) {
+  const layers = project.id === "java-localserver" ? ["NIO", "HTTP", "Router", "CGI"] : undefined;
 
   return (
-    <Reveal delay={0.08}>
-      <article className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-        <div className={cn(index % 2 === 1 && "lg:order-2")}>
-          <MediaSlot project={project} index={0} variant="wide" />
-          <div className="mt-4">
-            <MediaSlot project={project} index={1} variant="cover" />
-          </div>
-        </div>
-        <div className={cn(index % 2 === 1 && "lg:order-1")}>
-          <p className="mono mb-6 text-xs tracking-[0.18em] text-text-secondary">
-            0{index + 1}
-          </p>
-          <ProjectMeta project={project} />
-        </div>
+    <Reveal>
+      <article className="min-w-0 border border-border bg-bg-secondary/60 p-4 sm:p-6 lg:p-10">
+        <p className="mono mb-6 text-xs tracking-[0.18em] text-text-secondary">
+          {String(index + 1).padStart(2, "0")}
+        </p>
+        <ProjectMeta project={project} gallery={<ProjectGallery project={project} />} layers={layers} />
       </article>
     </Reveal>
   );
